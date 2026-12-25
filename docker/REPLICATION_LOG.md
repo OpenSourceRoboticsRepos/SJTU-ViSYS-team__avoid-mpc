@@ -210,7 +210,7 @@ docker run --rm --init --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all \
 
 Made after the replication. None of these flights changes its result.
 
-- **Starts on the floor explained.** In `v4_07` and `v8_01` the drone fell through the floor of the simulator just after the reset (to z = -8.2 and -7.5 m) and
+- **Starts on the floor explained.** In `v4_07` and `v8_01` the drone fell through the floor of the simulator just after the reset (to z = -8.4 and -7.5 m) and
   put back on it within 2 s. In between `bfctrl` had taken its zero below the floor (z = -4.1 and -2.9 m), so the wanted flight height was
   below the floor too, and the drone stayed on it.
 - **Start height.** `airsim_node` waits 0.1 s after the reset. The drone falls 0.95 m to the floor, and `bfctrl` takes the first height that it receives as its zero, so
@@ -242,5 +242,6 @@ Made after the replication. None of these flights changes its result.
   all flights. **No effect of the correction on the success rate could be shown.** A first batch of 4 flights was discarded, because the corrected planner did not start (fault of the test script).
 - The branch `feat/casadi-system-identification` contained the same line until commit 91b8229, which replaced the KD-trees by a learned cost. The line was never changed.
 - **Demo.** It now prints each criterion with the same limits, counts a start without take-off as a failed flight, and its exit code covers only the working parts (a flight reaches the goal at
-  every speed, and the speed agrees); `STRICT=1` includes the success rates. The build is the same.
+  every speed, and the speed agrees); `STRICT=1` includes the success rates. Built from a fresh clone of this branch and run once with the default command: 3 of 3 flights at 4 m/s (median 3.88 m/s) and 3 of 3 at 8 m/s (7.72 m/s),
+  exit code 0. With 3 flights this differs from the first run (3 of 3 and 1 of 3) by chance.
 - `docker/suggested_fixes.patch` has both changes (edge points, 2 s wait). It is not applied in the image.

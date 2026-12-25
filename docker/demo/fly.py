@@ -274,7 +274,7 @@ def main():
         works, rates = works and speed_ok, rates and rate_ok
     print("[demo] working parts (the planner reaches the goal at every speed, and the speed agrees): "
           + ("PASS" if works else "FAIL"))
-    print("[demo] success rates of the paper: " + ("PASS" if rates else "FAIL"))
+    print("[demo] success rates (limits above): " + ("PASS" if rates else "FAIL"))
     print("[demo] The exit code covers the working parts only; STRICT=1 includes the success rates. "
           "With few flights the success rate varies by chance.")
     strict = os.environ.get("STRICT", "0") == "1"
